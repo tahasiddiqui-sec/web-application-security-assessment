@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+*.key
+*.pem
+*.pcap
+*cookie*
+*session*
+
+# VM images and large binaries
+*.vmdk
+*.vmx
+*.vmem
+*.vmsd
+*.iso
+*.zip
+
+# Tool project files (may hold cookies or tokens)
+*.burp
+*.session
+*.zap
+
+# OS and editor noise
+Thumbs.db
+.DS_Store
+*.swp
