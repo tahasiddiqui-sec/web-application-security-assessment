@@ -1,0 +1,32 @@
+--- vulnerable
++++ patched
+@@ -31,6 +31,8 @@
+ 
+ require_once DVWA_WEB_PAGE_TO_ROOT . "vulnerabilities/csrf/source/{$vulnerabilityFile}";
+ 
++$csrfFormMethod = ( $vulnerabilityFile == 'low.php' ) ? 'POST' : 'GET';
++
+ $testCredentials = "
+  <button onclick=\"testFunct()\">Test Credentials</button><br /><br />
+  <script>
+@@ -51,9 +53,9 @@
+ 		<div id=\"test_credentials\">
+ 			".$testCredentials ."
+ 		</div><br />
+-		<form action=\"#\" method=\"GET\">";
++		<form action=\"#\" method=\"{$csrfFormMethod}\">";
+ 
+-if( $vulnerabilityFile == 'impossible.php' ) {
++if( $vulnerabilityFile == 'impossible.php' || $vulnerabilityFile == 'low.php' ) {
+ 	$page[ 'body' ] .= "
+ 			Current password:<br />
+ 			<input type=\"password\" AUTOCOMPLETE=\"off\" name=\"password_current\"><br />";
+@@ -67,7 +69,7 @@
+ 			<br />
+ 			<input type=\"submit\" value=\"Change\" name=\"Change\">\n";
+ 
+-if( $vulnerabilityFile == 'high.php' || $vulnerabilityFile == 'impossible.php' )
++if( $vulnerabilityFile == 'high.php' || $vulnerabilityFile == 'impossible.php' || $vulnerabilityFile == 'low.php' )
+ 	$page[ 'body' ] .= "			" . tokenField();
+ 
+ $page[ 'body' ] .= "
