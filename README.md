@@ -19,19 +19,25 @@ Five web application vulnerabilities found, exploited in a controlled way, fixed
 ## Lab Architecture
 
 ```mermaid
-flowchart LR
-    host["Windows 11 host<br/>VMware Workstation"]
-    kali["Kali Linux VM<br/>attacker<br/>Nmap, Burp Suite, ZAP"]
-    target["Debian 13 VM<br/>target<br/>Apache, PHP, MariaDB, DVWA"]
-    kali -->|"HTTP testing"| target
-    host -->|"SSH and HTTP"| target
+flowchart TB
+    net(("Internet"))
+    subgraph win["Windows 11 host (VMware Workstation)"]
+        admin["Host terminal and browser"]
+        subgraph nat["VMnet8 NAT network 192.168.255.0/24, no port forwarding"]
+            kali["Kali Linux VM (attacker)<br/>Nmap, Burp Suite, ZAP"]
+            target["Debian 13 VM (target)<br/>Apache, PHP, MariaDB, DVWA"]
+        end
+    end
+    kali -->|"Scanning and testing"| target
+    admin -->|"SSH and HTTP"| target
+    target -.->|"Outbound only"| net
 
     classDef attacker fill:#fde8e8,stroke:#c0392b,color:#1a1a1a
     classDef victim fill:#e8f1fd,stroke:#2c6fbb,color:#1a1a1a
     classDef hostbox fill:#f0f0f0,stroke:#555555,color:#1a1a1a
     class kali attacker
     class target victim
-    class host hostbox
+    class admin hostbox
 ```
 
 - **Network:** VMware NAT with no port forwarding, so outside machines cannot reach the target. Outbound traffic from the target is not restricted.
